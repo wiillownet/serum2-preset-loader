@@ -527,8 +527,16 @@ def _controller_fx(fx: dict) -> dict:
     for name, value in fx.items():
         if name.startswith("FX") and isinstance(value, dict):
             plain = value.get("plainParams", {})
-    values = {k: float(v) for k, v in plain.items()
-              if isinstance(v, bool) or (_is_number(v) and math.isfinite(v))} if isinstance(plain, dict) else {}
+    values = {}
+    for k, v in plain.items() if isinstance(plain, dict) else ():
+        if not isinstance(v, bool) and not _is_number(v):
+            continue
+        try:
+            number = float(v)
+        except OverflowError:   # a CBOR bignum; its digits could run to megabytes
+            raise ValueError(f"FX value {k!r} is too large for a float (corrupt preset?)") from None
+        if math.isfinite(number):
+            values[k] = number
     return {"defaultPlainValues": values, "kUIParamMixOrGain": fx.get("kUIParamMixOrGain", 0.0)}
 
 
