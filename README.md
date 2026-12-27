@@ -31,6 +31,13 @@ similar but not identical. This package translates one to the other.
 pip install serum2-preset-loader
 ```
 
+The rendering example below also needs DawDreamer, which this package does not
+install:
+
+```sh
+pip install dawdreamer
+```
+
 For local development:
 
 ```sh
@@ -192,8 +199,7 @@ converter.SUPPORTED_XFERJSON_VERSION = 3
 A DAW saves two blobs per VST3 plugin: the processor state, which sets the
 sound, and the controller state, which holds what the plugin shows. `convert_*`
 gives DawDreamer the processor state only, which is all rendering needs. To
-write a preset into a DAW project (for example with
-[alskit](https://github.com/wiillownet/alskit)), build both:
+write a preset into a DAW project, build both:
 
 ```python
 from serum2_preset_loader import (
