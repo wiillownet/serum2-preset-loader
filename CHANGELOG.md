@@ -4,6 +4,23 @@ Notable changes to serum2-preset-loader. Versions follow the policy in
 `docs/decisions.md`. Releases before 0.5.1 are described in their GitHub
 release notes.
 
+## [0.7.1] - Unreleased
+
+### Fixed
+
+- `build_controller_state` raises `ValueError`, not `OverflowError`, for a
+  preset with an FX value too large for a float. No real preset has one;
+  output for valid presets is unchanged.
+- Two docstrings in `codec` no longer say that written files and the metadata
+  hash are untested in Serum.
+- The README says to install DawDreamer before the rendering example, and no
+  longer links to a page that isn't public.
+
+### Changed
+
+- The license is declared as an SPDX expression, the form current setuptools
+  requires. Building from source now needs setuptools 77 or newer.
+
 ## [0.7.0] - 2026-11-25
 
 ### Removed
