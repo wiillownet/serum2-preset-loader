@@ -454,3 +454,12 @@ def _from_juce(blob: bytes) -> dict:
     xml_len = struct.unpack("<I", blob[4:8])[0]
     root = ET.fromstring(blob[8:8 + xml_len].decode("utf-8"))
     return _decode(juce_memoryblock_b64decode(root.findtext("IComponent")))[1]
+
+
+@pytest.mark.parametrize("value", [10 ** 400, -(10 ** 400)], ids=["pos", "neg"])
+def test_controller_fx_value_too_large_for_a_float_is_a_value_error(value):
+    # A CBOR bignum decodes to an int that float() rejects with OverflowError.
+    header, tree = decode_preset_file(PRESET)
+    tree["FXRack0"]["FX"] = [{"type": 0, "FXDistortion": {"plainParams": {"kParamDrive": value}}}]
+    with pytest.raises(ValueError, match="kParamDrive"):
+        build_controller_state(tree, header=header)
