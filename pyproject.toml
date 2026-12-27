@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,7 @@ version = "0.7.0"
 description = "Read, write and convert Serum 2 .SerumPreset files, including into VST3 state blobs that DawDreamer can load."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 keywords = ["serum", "serum2", "vst3", "preset", "audio"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -16,7 +16,6 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
-    "License :: OSI Approved :: MIT License",
     "Topic :: Multimedia :: Sound/Audio",
     "Typing :: Typed",
 ]
