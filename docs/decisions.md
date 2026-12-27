@@ -188,3 +188,11 @@ Decision: `requires-python` goes from `>=3.9` to `>=3.10`, 3.9 leaves the CI mat
 Reason: GitHub's `ubuntu-latest` image moved to Ubuntu 26.04, which has no Python 3.9 for `actions/setup-python`, so the 3.9 job fails before it checks out the code, on every branch. 3.9 reached end of life on 2025-10-31, with 3.9.25 as its final security release ([PEP 596](https://peps.python.org/pep-0596/)). A minor, not a patch, per the 2026-09-06 versioning policy, because it changes who can install the package; pip on 3.9 resolves to 0.6.1. serum-render requires 3.11 and pins `<0.7`, so it is unaffected until it widens that pin.
 Alternatives considered: Pinning the 3.9 jobs to an older Ubuntu image such as `ubuntu-24.04` (keeps 3.9 tested only until that image is retired, for a Python version that no longer gets security fixes; macOS and Windows runners would need the same treatment as they drop it).
 Revisit if: a caller needs 3.9, or the next Python leaves the runner images.
+
+## 2026-12-27 — Raise ValueError for an FX value too large for a float
+Status: Accepted
+Confidence: High
+Decision: `build_controller_state` raises `ValueError`, naming the parameter, when an FX entry's `plainParams` holds an integer that `float()` can't represent. The message leaves the value out, since its digits can run to megabytes.
+Reason: CBOR allows integers of any size, so a hostile file can hold one, and `float()` answers with `OverflowError`. The README promises `ValueError` for hostile input, so a batch loop can catch one type.
+Alternatives considered: Dropping the value, as NaN and infinity are dropped (hides a corrupt file). Rejecting integers outside 64 bits when the file is decoded (also refuses files that `convert_*` handles today, and misses trees that callers build themselves).
+Revisit if: Serum starts storing integers of that size.
