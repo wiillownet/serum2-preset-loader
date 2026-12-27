@@ -17,8 +17,8 @@ What the encoder reproduces, as observed in the Serum 2.1.4 test preset:
   lexicographic key order. :func:`encode_preset` sorts keys the same way, so
   a parameter added to an edited tree lands where Serum would put it.
 
-With both, the unedited test preset re-encodes to identical CBOR. Files
-written this way have not yet been loaded in Serum 2 itself.
+With both, the unedited test preset re-encodes to identical CBOR. An edited
+factory preset written this way loads in Serum 2.1.5 with its edits applied.
 """
 from __future__ import annotations
 
@@ -246,9 +246,10 @@ def encode_preset(header: dict, tree: dict) -> bytes:
     Neither argument is modified.
 
     ``hash`` is recomputed as the MD5 of the compressed CBOR, the rule
-    observed in the Serum 2.1.4 test preset; whether Serum checks it on load
-    is untested. The Zstd stream differs from Serum's (its compressor
-    settings are unknown), so the file as a whole is not byte-identical.
+    observed in the Serum 2.1.4 test preset. In our tests Serum accepted a
+    state whose hash didn't match; a preset file with a wrong hash is
+    untested. The Zstd stream differs from Serum's (its compressor settings
+    are unknown), so the file as a whole is not byte-identical.
 
     Raises ``TypeError`` if ``header`` or ``tree`` is not a dict, has a
     non-string key, or holds a value that can't be encoded; ``ValueError``
