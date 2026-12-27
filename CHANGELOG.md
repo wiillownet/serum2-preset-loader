@@ -4,7 +4,7 @@ Notable changes to serum2-preset-loader. Versions follow the policy in
 `docs/decisions.md`. Releases before 0.5.1 are described in their GitHub
 release notes.
 
-## [0.7.1] - Unreleased
+## [0.7.1] - 2026-12-27
 
 ### Fixed
 
